@@ -1,6 +1,7 @@
 public class TP2 {
 
     private int nb;
+    private boolean hasCycle;
 
     public void visitGraph(GraphL4A G) {
         int[] d = new int[G.getN()];
@@ -9,19 +10,25 @@ public class TP2 {
             d[i] = 0;
             f[i] = 0;
         }
+        hasCycle = false;
         nb = 0;
         for (int i = 0; i < G.getN(); i++) {
             if (d[i] == 0) {
                 DFSNum(i, d, f, G);
             }
         }
-        for (int u = 0; u < G.getN(); u++) {
-            Node4A current = G.getAdjlist()[u];
+        for (int i = 0; i < G.getN(); i++) {
+            Node4A current = G.getAdjlist()[i];
             while (current != null) {
                 int v = current.getVal();
-                determineArcType(u, v, d, f);
+                determineArcType(i, v, d, f);
                 current = current.getNext();
             }
+        }
+        if (hasCycle) {
+            System.out.println("Le graph contient un cycle");
+        } else {
+            System.out.println("Le graph ne contient PAS de cycle");
         }
     }
 
@@ -48,6 +55,7 @@ public class TP2 {
             System.out.println("Forward or tree arc: (" + (s + 1) + ", " + (t + 1) + ")");
         } else if (d[t] < d[s] && d[s] < f[s] && f[s] < f[t]) {
             System.out.println("Back arc: (" + (s + 1) + ", " + (t + 1) + ")");
+            hasCycle = true;
         } else if (f[t] < d[s]) {
             System.out.println("Cross arc: (" + (s + 1) + ", " + (t + 1) + ")");
         }
