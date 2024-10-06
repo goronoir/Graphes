@@ -62,17 +62,29 @@ public class Main4A {
         Tools4A.printArray(outdegree);
       }
       // TP1 EXERCICE 1
-      System.out.println("***************** TP1 EXERCICE 1 : *****************" );
+      System.out.println("************ TP1 EXERCICE 1 : ************");
       TP1 tp1 = new TP1();
       tp1.transposeMatToMat(graphM);
       tp1.transposeMatToList(graphM);
       tp1.transposeListToMat(graphL);
       tp1.transposeListToList(graphL);
 
+      // TP1 EXERCICE 2
+      System.out.println("************ TP1 EXERCICE 2 : ************");
+      int[] lessommets = {4 ,0};
+      tp1.hasPathMatrix(graphM, lessommets);
+      tp1.hasPathList(graphL, lessommets);
+
       // TP2 EXERCICE 1
-      System.out.println("***************** TP2 EXERCICE 1 : *****************" );
+      System.out.println("************ TP2 EXERCICE 1 : ************");
       TP2 tp2 = new TP2();
       tp2.visitGraph(graphL);
+      
+
+      // System.out.println("taille adjlist : " + graphL.getAdjlist().length);
+      // for (int i = 0; i < graphL.getAdjlist().length; i++) {
+      //   System.out.print("Voici pour  " + (i+1) + " : " + graphL.getAdjlist()[i].getVal() + " ");
+      //  }
 
       sc.close();
     } catch (Exception e) {

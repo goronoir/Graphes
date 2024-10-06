@@ -2,6 +2,7 @@ public class TP2 {
 
     private int nb;
     private boolean hasCycle;
+    private int[] pileCycle;
 
     public void visitGraph(GraphL4A G) {
         int[] d = new int[G.getN()];
@@ -10,6 +11,7 @@ public class TP2 {
             d[i] = 0;
             f[i] = 0;
         }
+        int[] pileCycle = new int[G.getN()];
         hasCycle = false;
         nb = 0;
         for (int i = 0; i < G.getN(); i++) {
@@ -33,9 +35,9 @@ public class TP2 {
     }
 
     public void DFSNum(int vertex, int[] d, int[] f, GraphL4A G) {
-        nb = nb+1;
+        nb = nb + 1;
         d[vertex] = nb;
-        System.out.println("d[" + (vertex+1) + "] = " + nb);
+        System.out.println("d[" + (vertex + 1) + "] = " + nb);
         Node4A current = G.getAdjlist()[vertex];
         while (current != null) {
             if (d[current.getVal()] == 0) {
@@ -45,10 +47,10 @@ public class TP2 {
         }
         nb++;
         f[vertex] = nb;
-        System.out.print("f[" + (vertex+1) + "] = " + nb + " ");
+        System.out.print("f[" + (vertex + 1) + "] = " + nb + " ");
+        System.out.println();
 
     }
-    
 
     public void determineArcType(int s, int t, int[] d, int[] f) {
         if (d[s] < d[t] && f[t] < f[s] && d[t] < f[t]) {
@@ -61,6 +63,3 @@ public class TP2 {
         }
     }
 }
-
-
-

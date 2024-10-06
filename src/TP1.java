@@ -102,10 +102,50 @@ public class TP1 {
                     node = node.getNext();
                 }
             }
-
         }
         printAdjMatrix(adjmatT);
         return new GraphM4A(G.getN(), G.getType(), G.getWeighted(), adjmatT);
+    }
+
+    public boolean hasPathMatrix(GraphM4A G, int[] listeSommets) {
+        for (int i = 0; i < listeSommets.length - 1; i++) {
+            if (G.getAdjmat()[listeSommets[i]][listeSommets[i + 1]] == 0) {
+
+                System.out.print("Il n'existe pas de chemin suivant ");
+                for (int x=0; x<listeSommets.length; x++) {
+                    System.out.print(listeSommets[x] + " ");
+                }
+                System.out.println();
+                return false;
+            }
+        }
+        System.out.println("Le chemin déclaré existe \n");
+        return true;
+    }
+
+    public boolean hasPathList(GraphL4A G, int[] listeSommets) {
+        for (int i = 0; i < listeSommets.length - 1; i++) {
+            Node4A node = G.getAdjlist()[listeSommets[i]];
+            boolean found = false;
+            while (node != null) {
+                if (node.getVal() == listeSommets[i + 1]) {
+                    found = true;
+                    break;
+                }
+                node = node.getNext();
+            }
+            if (!found) {
+            
+                System.out.print("Il n'existe pas de chemin suivant ");
+                for (int x=0; x<listeSommets.length; x++) {
+                    System.out.print(listeSommets[x] + " ");
+                }
+                System.out.println();
+                return false;
+            }
+        }
+        System.out.println("Le chemin déclaré existe \n");
+        return true;
     }
 
 }
