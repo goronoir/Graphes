@@ -62,7 +62,7 @@ public class Main4A {
         Tools4A.printArray(outdegree);
       }
       // TP1 EXERCICE 1
-      System.out.println("************ TP1 EXERCICE 1 : ************");
+      System.out.println("\n ************ TP1 EXERCICE 1 : ************");
       TP1 tp1 = new TP1();
       tp1.transposeMatToMat(graphM);
       tp1.transposeMatToList(graphM);
@@ -71,9 +71,8 @@ public class Main4A {
 
       // TP1 EXERCICE 2
       System.out.println("************ TP1 EXERCICE 2 : ************");
-      int[] lessommets = {4 ,0};
-      tp1.hasPathMatrix(graphM, lessommets);
-      tp1.hasPathList(graphL, lessommets);
+      int[] lessommets = {1, 5, 1, 5, 1, 3 };
+      tp1.hasPath(graphM, lessommets);
 
       // TP2 EXERCICE 1
       System.out.println("************ TP2 EXERCICE 1 : ************");
@@ -92,14 +91,3 @@ public class Main4A {
     }
   }
 }
-
-// d[1] = 1
-// d[2] = 2
-// d[3] = 4
-// d[4] = 5
-// d[5] = 6
-// f[1] = 10
-// f[2] = 3
-// f[3] = 9
-// f[4] = 8
-// f[5] = 7

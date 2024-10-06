@@ -107,45 +107,65 @@ public class TP1 {
         return new GraphM4A(G.getN(), G.getType(), G.getWeighted(), adjmatT);
     }
 
+// ************ TP1 EXERCICE 2 : ************
     public boolean hasPathMatrix(GraphM4A G, int[] listeSommets) {
         for (int i = 0; i < listeSommets.length - 1; i++) {
-            if (G.getAdjmat()[listeSommets[i]][listeSommets[i + 1]] == 0) {
-
+            int u = listeSommets[i] - 1; // pour que l'on déclare à 1 dans le main au lieu de 0 
+            int v = listeSommets[i + 1] - 1;  // pour que l'on déclare à 1 dans le main au lieu de 0 
+            if (G.getAdjmat()[u][v] == 0) {
                 System.out.print("Il n'existe pas de chemin suivant ");
-                for (int x=0; x<listeSommets.length; x++) {
+                for (int x = 0; x < listeSommets.length; x++) {
                     System.out.print(listeSommets[x] + " ");
                 }
                 System.out.println();
                 return false;
             }
         }
-        System.out.println("Le chemin déclaré existe \n");
+        System.out.println("Le chemin déclaré existe");
+        for (int x = 0; x < listeSommets.length; x++) {
+            System.out.print(listeSommets[x] + " ");
+        }
+        System.out.println();
         return true;
     }
 
     public boolean hasPathList(GraphL4A G, int[] listeSommets) {
         for (int i = 0; i < listeSommets.length - 1; i++) {
-            Node4A node = G.getAdjlist()[listeSommets[i]];
+            int u = listeSommets[i] - 1;  // pour que l'on déclare à 1 dans le main au lieu de 0 
+            int v = listeSommets[i + 1] - 1;  // pour que l'on déclare à 1 dans le main au lieu de 0 
+            Node4A node = G.getAdjlist()[u];
             boolean found = false;
             while (node != null) {
-                if (node.getVal() == listeSommets[i + 1]) {
+                if (node.getVal() == v) {
                     found = true;
                     break;
                 }
                 node = node.getNext();
             }
             if (!found) {
-            
                 System.out.print("Il n'existe pas de chemin suivant ");
-                for (int x=0; x<listeSommets.length; x++) {
+                for (int x = 0; x < listeSommets.length; x++) {
                     System.out.print(listeSommets[x] + " ");
                 }
                 System.out.println();
                 return false;
             }
         }
-        System.out.println("Le chemin déclaré existe \n");
+        System.out.println("Le chemin déclaré existe");
+        for (int x = 0; x < listeSommets.length; x++) {
+            System.out.print(listeSommets[x] + " ");
+        }
+        System.out.println();
         return true;
+    }
+
+    public boolean hasPath(Object G, int[] listeSommets) {
+        if (G instanceof GraphM4A) {
+            return hasPathMatrix((GraphM4A) G, listeSommets);
+        } else if (G instanceof GraphL4A) {
+            return hasPathList((GraphL4A) G, listeSommets);
+        }
+        return false;
     }
 
 }
