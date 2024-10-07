@@ -19,12 +19,22 @@ public class TP2 {
                 DFSNum(i, d, f, G);
             }
         }
+
         for (int i = 0; i < G.getN(); i++) {
-            Node4A current = G.getAdjlist()[i];
-            while (current != null) {
-                int v = current.getVal();
-                determineArcType(i, v, d, f);
-                current = current.getNext();
+            if (G.getWeighted() == 0) {
+                Node4A current = G.getAdjlist()[i];
+                while (current != null) {
+                    int v = current.getVal();
+                    determineArcType(i, v, d, f);
+                    current = current.getNext();
+                }
+            } else {
+                WeightedNode4A current = G.getAdjlistW()[i];
+                while (current != null) {
+                    int v = current.getVal();
+                    determineArcType(i, v, d, f);
+                    current = current.getNext();
+                }
             }
         }
         if (hasCycle) {
@@ -38,18 +48,26 @@ public class TP2 {
         nb = nb + 1;
         d[vertex] = nb;
         System.out.println("d[" + (vertex + 1) + "] = " + nb);
-        Node4A current = G.getAdjlist()[vertex];
-        while (current != null) {
-            if (d[current.getVal()] == 0) {
-                DFSNum(current.getVal(), d, f, G);
+        if (G.getWeighted() == 0) {
+            Node4A current = G.getAdjlist()[vertex];
+            while (current != null) {
+                if (d[current.getVal()] == 0) {
+                    DFSNum(current.getVal(), d, f, G);
+                }
+                current = current.getNext();
             }
-            current = current.getNext();
+        } else {
+            WeightedNode4A current = G.getAdjlistW()[vertex];
+            while (current != null) {
+                if (d[current.getVal()] == 0) {
+                    DFSNum(current.getVal(), d, f, G);
+                }
+                current = current.getNext();
+            }
         }
         nb++;
         f[vertex] = nb;
         System.out.print("f[" + (vertex + 1) + "] = " + nb + " ");
-        System.out.println();
-
     }
 
     public void determineArcType(int s, int t, int[] d, int[] f) {

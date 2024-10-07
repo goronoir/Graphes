@@ -25,6 +25,20 @@ public class TP1 {
         }
     }
 
+    // AFFICHAGE LISTE D'ADJACENCE PONDÉRÉE
+    public void printAdjListWeighted(WeightedNode4A[] adjlist) {
+        System.out.println("Liste d'adjacence transposee :");
+        for (int i = 0; i < adjlist.length; i++) {
+            System.out.print(i + 1 + ": "); // ajout de 1 pour que ça commence à 1 et non 0
+            WeightedNode4A node = adjlist[i];
+            while (node != null) {
+                System.out.print("(" + (node.getVal() + 1) + ", " + node.getWeight() + ") ");
+                node = node.getNext();
+            }
+            System.out.println();
+        }
+    }
+
     // EXO 1 MATRIX TO MATRIX TRANSPOSEE
     public GraphM4A transposeMatToMat(GraphM4A G) {
         float[][] adjmatT = new float[G.getN()][G.getN()];
@@ -39,46 +53,84 @@ public class TP1 {
 
     // EXO 1 : MATRIX TO LIST TRANSPOSEE
     public GraphL4A transposeMatToList(GraphM4A G) {
-        Node4A[] adjlistT = new Node4A[G.getN()];
+        if (G.getWeighted() == 0) {
+            Node4A[] adjlistT = new Node4A[G.getN()];
 
-        for (int i = 0; i < G.getN(); i++) {
-            adjlistT[i] = null;
-        }
+            for (int i = 0; i < G.getN(); i++) {
+                adjlistT[i] = null;
+            }
 
-        for (int i = 0; i < G.getN(); i++) {
-            for (int j = 0; j < G.getN(); j++) {
-                if (G.getAdjmat()[i][j] != 0) {
-                    Node4A newNode = new Node4A(i, adjlistT[j]);
-                    adjlistT[j] = newNode;
+            for (int i = 0; i < G.getN(); i++) {
+                for (int j = 0; j < G.getN(); j++) {
+                    if (G.getAdjmat()[i][j] != 0) {
+                        Node4A newNode = new Node4A(i, adjlistT[j]);
+                        adjlistT[j] = newNode;
+                    }
                 }
             }
+            printAdjList(adjlistT);
+            return new GraphL4A(G.getN(), G.getType(), G.getWeighted(), null, adjlistT);
+        } else {
+            WeightedNode4A[] adjlistT = new WeightedNode4A[G.getN()];
+
+            for (int i = 0; i < G.getN(); i++) {
+                adjlistT[i] = null;
+            }
+
+            for (int i = 0; i < G.getN(); i++) {
+                for (int j = 0; j < G.getN(); j++) {
+                    if (G.getAdjmat()[i][j] != 0) {
+                        WeightedNode4A newNode = new WeightedNode4A(i, adjlistT[j], G.getAdjmat()[i][j]);
+                        adjlistT[j] = newNode;
+                    }
+                }
+            }
+            printAdjListWeighted(adjlistT);
+            return new GraphL4A(G.getN(), G.getType(), G.getWeighted(), adjlistT, null);
         }
-        printAdjList(adjlistT);
-        return new GraphL4A(G.getN(), G.getType(), G.getWeighted(), null, adjlistT);
     }
 
     // EX1 : LIST VERS LIST TRANSPOSEE
     public GraphL4A transposeListToList(GraphL4A G) {
-        Node4A[] adjlistT = new Node4A[G.getN()];
+        if (G.getWeighted() == 0) {
+            Node4A[] adjlistT = new Node4A[G.getN()];
 
-        // le tableau de noeud est un tableau de pleins de null
-        for (int i = 0; i < G.getN(); i++) {
-            adjlistT[i] = null;
-        }
+            // le tableau de noeud est un tableau de pleins de null
+            for (int i = 0; i < G.getN(); i++) {
+                adjlistT[i] = null;
+            }
 
-        for (int i = 0; i < G.getN(); i++) {
-            if (G.getAdjlist() != null) {
-                Node4A node = G.getAdjlist()[i]; // premier element de la liste de la case i du tablo
-                while (node != null) { // tant que la liste continue
-                    Node4A newNode = new Node4A(i, adjlistT[node.getVal()]); // je mets dans l'autre case du tableau
+            for (int i = 0; i < G.getN(); i++) {
+                if (G.getAdjlist() != null) {
+                    Node4A node = G.getAdjlist()[i]; // premier element de la liste de la case i du tablo
+                    while (node != null) { // tant que la liste continue
+                        Node4A newNode = new Node4A(i, adjlistT[node.getVal()]); // je mets dans l'autre case du tableau
+                        adjlistT[node.getVal()] = newNode;
+                        node = node.getNext();
+                    }
+                }
+
+            }
+            printAdjList(adjlistT);
+            return new GraphL4A(G.getN(), G.getType(), G.getWeighted(), null, adjlistT);
+        } else {
+            WeightedNode4A[] adjlistT = new WeightedNode4A[G.getN()];
+
+            for (int i = 0; i < G.getN(); i++) {
+                adjlistT[i] = null;
+            }
+
+            for (int i = 0; i < G.getN(); i++) {
+                WeightedNode4A node = G.getAdjlistW()[i];
+                while (node != null) {
+                    WeightedNode4A newNode = new WeightedNode4A(i, adjlistT[node.getVal()], node.getWeight());
                     adjlistT[node.getVal()] = newNode;
                     node = node.getNext();
                 }
             }
-
+            printAdjListWeighted(adjlistT);
+            return new GraphL4A(G.getN(), G.getType(), G.getWeighted(), adjlistT, null);
         }
-        printAdjList(adjlistT);
-        return new GraphL4A(G.getN(), G.getType(), G.getWeighted(), null, adjlistT);
     }
 
     // EX1 : LIST VERS MATRIX TRANSPOSEE
@@ -94,11 +146,19 @@ public class TP1 {
 
         // on met les valeurs de la liste chainee en i (colonne) pour transposer puis on
         // chope le prochain noeud
-        for (int i = 0; i < G.getN(); i++) {
-            if (G.getAdjlist() != null) {
+        if (G.getWeighted() == 0) {
+            for (int i = 0; i < G.getN(); i++) {
                 Node4A node = G.getAdjlist()[i];
                 while (node != null) {
                     adjmatT[node.getVal()][i] = 1;
+                    node = node.getNext();
+                }
+            }
+        } else {
+            for (int i = 0; i < G.getN(); i++) {
+                WeightedNode4A node = G.getAdjlistW()[i];
+                while (node != null) {
+                    adjmatT[node.getVal()][i] = node.getWeight();
                     node = node.getNext();
                 }
             }
@@ -107,11 +167,11 @@ public class TP1 {
         return new GraphM4A(G.getN(), G.getType(), G.getWeighted(), adjmatT);
     }
 
-// ************ TP1 EXERCICE 2 : ************
+    // ************ TP1 EXERCICE 2 : ************
     public boolean hasPathMatrix(GraphM4A G, int[] listeSommets) {
         for (int i = 0; i < listeSommets.length - 1; i++) {
-            int u = listeSommets[i] - 1; // pour que l'on déclare à 1 dans le main au lieu de 0 
-            int v = listeSommets[i + 1] - 1;  // pour que l'on déclare à 1 dans le main au lieu de 0 
+            int u = listeSommets[i] - 1; // pour que l'on déclare à 1 dans le main au lieu de 0
+            int v = listeSommets[i + 1] - 1; // pour que l'on déclare à 1 dans le main au lieu de 0
             if (G.getAdjmat()[u][v] == 0) {
                 System.out.print("Il n'existe pas de chemin suivant ");
                 for (int x = 0; x < listeSommets.length; x++) {
@@ -131,32 +191,54 @@ public class TP1 {
 
     public boolean hasPathList(GraphL4A G, int[] listeSommets) {
         for (int i = 0; i < listeSommets.length - 1; i++) {
-            int u = listeSommets[i] - 1;  // pour que l'on déclare à 1 dans le main au lieu de 0 
-            int v = listeSommets[i + 1] - 1;  // pour que l'on déclare à 1 dans le main au lieu de 0 
-            Node4A node = G.getAdjlist()[u];
-            boolean found = false;
-            while (node != null) {
-                if (node.getVal() == v) {
-                    found = true;
-                    break;
+            int u = listeSommets[i] - 1; // pour que l'on déclare à 1 dans le main au lieu de 0
+            int v = listeSommets[i + 1] - 1; // pour que l'on déclare à 1 dans le main au lieu de 0
+            if (G.getWeighted() == 0) {
+                Node4A node = G.getAdjlist()[u];
+
+                boolean found = false;
+                while (node != null) {
+                    if (node.getVal() == v) {
+                        found = true;
+                        break;
+                    }
+                    node = node.getNext();
                 }
-                node = node.getNext();
-            }
-            if (!found) {
-                System.out.print("Il n'existe pas de chemin suivant ");
-                for (int x = 0; x < listeSommets.length; x++) {
-                    System.out.print(listeSommets[x] + " ");
+                if (!found) {
+                    System.out.print("Il n'existe pas de chemin suivant ");
+                    for (int x = 0; x < listeSommets.length; x++) {
+                        System.out.print(listeSommets[x] + " ");
+                    }
+                    System.out.println();
+                    return false;
                 }
-                System.out.println();
-                return false;
+            } else {
+                WeightedNode4A node = G.getAdjlistW()[u];
+                boolean found = false;
+                while (node != null) {
+                    if (node.getVal() == v) {
+                        found = true;
+                        break;
+                    }
+                    node = node.getNext();
+                }
+                if (!found) {
+                    System.out.print("Il n'existe pas de chemin suivant ");
+                    for (int x = 0; x < listeSommets.length; x++) {
+                        System.out.print(listeSommets[x] + " ");
+                    }
+                    System.out.println();
+                    return false;
+                }
             }
+            System.out.println("Le chemin déclaré existe");
+            for (int x = 0; x < listeSommets.length; x++) {
+                System.out.print(listeSommets[x] + " ");
+            }
+            System.out.println();
+            return true;
         }
-        System.out.println("Le chemin déclaré existe");
-        for (int x = 0; x < listeSommets.length; x++) {
-            System.out.print(listeSommets[x] + " ");
-        }
-        System.out.println();
-        return true;
+        return false;
     }
 
     public boolean hasPath(Object G, int[] listeSommets) {

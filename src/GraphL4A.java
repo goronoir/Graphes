@@ -162,4 +162,8 @@ public class GraphL4A {
 	public Node4A[] getAdjlist() {
 		return this.adjlist;
 	}
+
+	public WeightedNode4A[] getAdjlistW() {
+		return this.adjlistW;
+	}
 }

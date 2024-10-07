@@ -71,8 +71,8 @@ public class Main4A {
 
       // TP1 EXERCICE 2
       System.out.println("************ TP1 EXERCICE 2 : ************");
-      int[] lessommets = {1, 5, 1, 5, 1, 3 };
-      tp1.hasPath(graphM, lessommets);
+      int[] lessommets = {7,2,10,12};
+      tp1.hasPath(graphL, lessommets);
 
       // TP2 EXERCICE 1
       System.out.println("************ TP2 EXERCICE 1 : ************");
