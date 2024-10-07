@@ -1,3 +1,6 @@
+// ATOF SHAIN E189005Q M1ATAL
+// BOCQUENE LUCAS E21A358M M1ATAL
+
 import java.io.File;
 import java.util.Scanner;
 import java.io.FileNotFoundException;
@@ -74,16 +77,10 @@ public class Main4A {
       int[] lessommets = {7,2,10,12};
       tp1.hasPath(graphL, lessommets);
 
-      // TP2 EXERCICE 1
-      System.out.println("************ TP2 EXERCICE 1 : ************");
+      // TP2 EXERCICE 1 et 2
+      System.out.println("************ TP2 EXERCICE 1 & 2 & 3 : ************");
       TP2 tp2 = new TP2();
       tp2.visitGraph(graphL);
-      
-
-      // System.out.println("taille adjlist : " + graphL.getAdjlist().length);
-      // for (int i = 0; i < graphL.getAdjlist().length; i++) {
-      //   System.out.print("Voici pour  " + (i+1) + " : " + graphL.getAdjlist()[i].getVal() + " ");
-      //  }
 
       sc.close();
     } catch (Exception e) {

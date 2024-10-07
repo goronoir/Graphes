@@ -1,6 +1,11 @@
+// ATOF SHAIN E189005Q M1ATAL
+// BOCQUENE LUCAS E21A358M M1ATAL
+
 public class TP1 {
 
     // AFFICHAGE MATRICE D'ADJACENCE
+    // Complexité: O(n^2) avec n = #sommet
+
     public void printAdjMatrix(float[][] adjmat) {
         System.out.println("Matrice d'adjacence transposee :");
         for (int i = 0; i < adjmat.length; i++) {
@@ -12,6 +17,7 @@ public class TP1 {
     }
 
     // AFFICHAGE LISTE D'ADJACENCE
+    // Complexité: O(n + e) n = #sommet, e = #aretes
     public void printAdjList(Node4A[] adjlist) {
         System.out.println("Liste d'adjacence transposee :");
         for (int i = 0; i < adjlist.length; i++) {
@@ -25,7 +31,10 @@ public class TP1 {
         }
     }
 
+           
+
     // AFFICHAGE LISTE D'ADJACENCE PONDÉRÉE
+     // Complexité: O(n + e) n = #sommet, e = #aretes
     public void printAdjListWeighted(WeightedNode4A[] adjlist) {
         System.out.println("Liste d'adjacence transposee :");
         for (int i = 0; i < adjlist.length; i++) {
@@ -40,6 +49,7 @@ public class TP1 {
     }
 
     // EXO 1 MATRIX TO MATRIX TRANSPOSEE
+    // Complexité: O(n^2) avec n = #sommet
     public GraphM4A transposeMatToMat(GraphM4A G) {
         float[][] adjmatT = new float[G.getN()][G.getN()];
         for (int i = 0; i < G.getN(); i++) {
@@ -52,6 +62,7 @@ public class TP1 {
     }
 
     // EXO 1 : MATRIX TO LIST TRANSPOSEE
+    // Complexité:
     public GraphL4A transposeMatToList(GraphM4A G) {
         if (G.getWeighted() == 0) {
             Node4A[] adjlistT = new Node4A[G.getN()];
@@ -91,6 +102,7 @@ public class TP1 {
     }
 
     // EX1 : LIST VERS LIST TRANSPOSEE
+    // Complexité:
     public GraphL4A transposeListToList(GraphL4A G) {
         if (G.getWeighted() == 0) {
             Node4A[] adjlistT = new Node4A[G.getN()];
@@ -134,6 +146,7 @@ public class TP1 {
     }
 
     // EX1 : LIST VERS MATRIX TRANSPOSEE
+    // Complexité:
     public GraphM4A transposeListToMat(GraphL4A G) {
         float[][] adjmatT = new float[G.getN()][G.getN()];
 
@@ -168,6 +181,9 @@ public class TP1 {
     }
 
     // ************ TP1 EXERCICE 2 : ************
+    // DETERMINE S'IL EXISTE UN CHEMIN ENTRE LES SOMMETS DANS UNE MATRICE
+    // D'ADJACENCE
+    // Complexité:
     public boolean hasPathMatrix(GraphM4A G, int[] listeSommets) {
         for (int i = 0; i < listeSommets.length - 1; i++) {
             int u = listeSommets[i] - 1; // pour que l'on déclare à 1 dans le main au lieu de 0
@@ -189,6 +205,8 @@ public class TP1 {
         return true;
     }
 
+    // DETERMINE S'IL EXISTE UN CHEMIN ENTRE LES SOMMETS DANS UNE LISTE D'ADJACENCE
+    // Complexité:
     public boolean hasPathList(GraphL4A G, int[] listeSommets) {
         for (int i = 0; i < listeSommets.length - 1; i++) {
             int u = listeSommets[i] - 1; // pour que l'on déclare à 1 dans le main au lieu de 0
