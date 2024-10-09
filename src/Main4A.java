@@ -30,7 +30,7 @@ public class Main4A {
         Tools4A.printArray(outdegree);
 
       }
-
+/*
       // If we choose the representation by adjacency lists
       sc = new Scanner(file);
       GraphL4A graphL = new GraphL4A(sc);
@@ -64,6 +64,8 @@ public class Main4A {
         System.out.println("(List)Outdegrees for vertices from 1 to " + indegree.length + " for the given digraph");
         Tools4A.printArray(outdegree);
       }
+
+*/
       // TP1 EXERCICE 1
       System.out.println("\n ************ TP1 EXERCICE 1 : ************");
       TP1 tp1 = new TP1();

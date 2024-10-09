@@ -24,7 +24,8 @@ public class TP2 {
         nb = 0;
         for (int i = 0; i < G.getN(); i++) {
             if (d[i] == 0) {
-                DFSNum(i, d, f, G, new ArrayList<>());
+                ArrayList l = new ArrayList<>();
+                DFSNum(i, d, f, G, l);
             }
         }
 
